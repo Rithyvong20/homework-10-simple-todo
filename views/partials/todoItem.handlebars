@@ -1,0 +1,23 @@
+<li class="todo-item {{#if completed}}done{{/if}}">
+  <div class="todo-text">{{text}}</div>
+
+  <div class="status">
+    {{#if completed}}
+      <span class="completed">✅ Completed</span>
+    {{else}}
+      <span class="pending">⏳ Pending</span>
+    {{/if}}
+  </div>
+
+  <div class="actions">
+    {{#unless completed}}
+      <form action="/update/{{#if _id}}{{_id}}{{else}}{{id}}{{/if}}" method="POST">
+        <button type="submit" class="complete-btn">Complete</button>
+      </form>
+    {{/unless}}
+
+    <form action="/delete/{{#if _id}}{{_id}}{{else}}{{id}}{{/if}}" method="POST">
+      <button type="submit" class="delete-btn">Delete</button>
+    </form>
+  </div>
+</li>
